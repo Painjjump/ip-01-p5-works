@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>秩序之环 · 几何构成</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <style>
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #0F1218; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <script>
+    // 配色：1 个深色底 + 4 个主色。
+    // 暖色（橙）做视觉中心，冷色（蓝、绿）铺陈外围节奏，米白提亮。
+    const COLORS = {
+      bg: '#0F1218',
+      cream: '#F3E9D2',
+      orange: '#E4572E',
+      green: '#4C9F70',
+      blue: '#2E86AB'
+    };
+
+    function setup() {
+      createCanvas(windowWidth, windowHeight);
+      noLoop(); // 静态作品：只绘制一次，不写 draw() 循环
+      drawComposition();
+    }
+
+    function drawComposition() {
+      background(COLORS.bg);
+      noStroke();
+
+      // 1) 背景点阵：用嵌套 for 循环铺满画面，形成秩序感
+      const gap = 34;
+      for (let x = gap / 2; x < width; x += gap) {
+        for (let y = gap / 2; y < height; y += gap) {
+          fill(COLORS.blue);
+          circle(x, y, 2.5);
+        }
+      }
+
+      // 2) 旋转方环：for 循环生成 14 层，层层缩小并旋转，形成向心的节奏
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const ringColors = [COLORS.blue, COLORS.green, COLORS.cream, COLORS.orange];
+      const maxSide = min(width, height) * 0.72;
+
+      push();
+      translate(centerX, centerY);
+      for (let i = 0; i < 14; i++) {
+        const side = maxSide * (1 - i * 0.062);
+        rotate(0.12);
+        noFill();
+        stroke(ringColors[i % ringColors.length]);
+        strokeWeight(map(i, 0, 13, 1.5, 5));
+        rect(-side / 2, -side / 2, side, side);
+      }
+      pop();
+
+      // 3) 视觉中心：米白大圆 + 橙色内圆，明确落点
+      noStroke();
+      fill(COLORS.cream);
+      circle(centerX, centerY, min(width, height) * 0.24);
+      fill(COLORS.orange);
+      circle(centerX, centerY, min(width, height) * 0.11);
+
+      // 4) 底部节奏条：for 循环生成高度起伏的竖条
+      const barCount = 28;
+      const barW = width / barCount;
+      for (let i = 0; i < barCount; i++) {
+        const h = map(sin(i * 0.55), -1, 1, 18, 120);
+        fill(i % 2 === 0 ? COLORS.green : COLORS.blue);
+        rect(i * barW + barW * 0.25, height - h, barW * 0.5, h);
+      }
+    }
+
+    function windowResized() {
+      resizeCanvas(windowWidth, windowHeight);
+      redraw(); // 窗口尺寸变化时重新绘制，避免错位
+    }
+  </script>
+</body>
+</html>

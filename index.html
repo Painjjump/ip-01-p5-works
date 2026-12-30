@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>互动编程 · 作业一 · 创意代码的基本原理</title>
+  <style>
+    :root {
+      --bg: #0F1218;
+      --cream: #F3E9D2;
+      --orange: #E4572E;
+      --green: #4C9F70;
+      --blue: #2E86AB;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    main { width: min(920px, 100%); }
+    h1 { font-size: clamp(24px, 4vw, 40px); letter-spacing: 0.08em; margin: 0 0 8px; }
+    p.lead { color: #9aa3b2; margin: 0 0 32px; font-size: 15px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    a.card {
+      display: block;
+      text-decoration: none;
+      border: 1px solid rgba(243, 233, 210, 0.18);
+      background: rgba(243, 233, 210, 0.04);
+      padding: 26px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    a.card:hover { transform: translateY(-4px); border-color: var(--orange); }
+    .tag { display: inline-block; font-size: 12px; letter-spacing: 0.12em; margin-bottom: 14px; }
+    .card h2 { font-size: 24px; margin: 0 0 10px; }
+    .card p { margin: 0; color: #9aa3b2; font-size: 14px; line-height: 1.7; }
+    .static .tag { color: var(--blue); }
+    .dynamic .tag { color: var(--orange); }
+    footer { margin-top: 36px; color: #6b7280; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>互动编程 · 作业一</h1>
+    <p class="lead">创意代码的基本原理 · p5.js 两件作品</p>
+    <div class="cards">
+      <a class="card static" href="static.html">
+        <span class="tag">STATIC · 几何构成</span>
+        <h2>秩序之环</h2>
+        <p>只用形状、颜色与位置构成画面，用循环生成旋转方环的节奏。</p>
+      </a>
+      <a class="card dynamic" href="dynamic.html">
+        <span class="tag">DYNAMIC · 交互动态</span>
+        <h2>浮游群落</h2>
+        <p>鼠标移动扰动粒子、点击爆发、键盘调速与暂停，随时间持续变化。</p>
+      </a>
+    </div>
+    <footer>吴瑾贤 · 2026 秋季学期</footer>
+  </main>
+</body>
+</html>
